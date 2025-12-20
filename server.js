@@ -28,6 +28,11 @@ app.use("/api/auth", authRoutes);
 app.use("/api/customers", customerRoutes);
 app.use("/api/invoices", invoiceRoutes);
 
+app.get("/", (req, res) => {
+  res.json({ message: "Backend is running successfully 🚀" });
+});
+
+
 // 404 handler
 app.use((req, res) => {
   console.log(`404 - Route not found: ${req.method} ${req.path}`);
@@ -46,16 +51,7 @@ app.use((err, req, res, next) => {
     error: err.message 
   });
 });
+module.exports = app;
 
-const PORT = process.env.PORT || 5500;
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-  console.log("📡 API endpoints:");
-  console.log("   POST /api/auth/register");
-  console.log("   POST /api/auth/login");
-  console.log("   GET  /api/customers/:userId");
-  console.log("   POST /api/customers");
-  console.log("   GET  /api/invoices/:userId");
-  console.log("   POST /api/invoices");
-});
+
