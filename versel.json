@@ -1,16 +1,30 @@
 {
- "version": 2,
- "builds": [
-  {
-   "src": "server.js",
-   "use": "@vercel/node",
-   "config": { "includeFiles": ["dist/**"] }
+  "version": 2,
+  "buildCommand": "npm install",
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "maxLambdaSize": "15mb",
+        "nodeVersion": "18.x"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/server.js"
+    },
+    {
+      "src": "/(.*)",
+      "status": 404
+    }
+  ],
+  "env": {
+    "MYSQL_HOST": "@db_host",
+    "MYSQL_USER": "@db_user",
+    "MYSQL_PASSWORD": "@db_password",
+    "MYSQL_DATABASE": "@db_name"
   }
- ],
- "routes": [
-  {
-   "src": "/(.*)",
-   "dest": "server.js"
-  }
- ]
 }

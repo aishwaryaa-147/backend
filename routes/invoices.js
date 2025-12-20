@@ -106,4 +106,3 @@ function mapStatusFromDB(status) {
   return statusMap[status] || 'unpaid';
 }
 module.exports = router;
-

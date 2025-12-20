@@ -11,7 +11,8 @@ const app = express();
 app.use(cors({
   origin: [
     'https://invoice-app-frontend.onrender.com',
-    'http://localhost:5500' // For local development
+    'http://localhost:5500', // For local development
+    'http://127.0.0.1:55515' // Live Server / frontend origin (local)
   ],
   credentials: true
 }));
