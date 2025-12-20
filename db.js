@@ -2,10 +2,10 @@ const mysql = require("mysql2");
 
 // Create MySQL connection
 const db = mysql.createConnection({
-  host: process.env.MYSQL_HOST || "localhost",
-  user: process.env.MYSQL_USER || "root",
-  password: process.env.MYSQL_PASSWORD || "1234",
-  database: process.env.MYSQL_DATABASE || "invoice_app"
+  host: process.env.MYSQL_HOST ,
+  user: process.env.MYSQL_USER ,
+  password: process.env.MYSQL_PASSWORD ,
+  database: process.env.MYSQL_DATABASE ,
 });
 
 // Connect
