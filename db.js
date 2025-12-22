@@ -1,34 +1,27 @@
 const mysql = require("mysql2");
 
-// Create MySQL connection
-const db = mysql.createConnection({
-  host: process.env.MYSQL_HOST ,
-  user: process.env.MYSQL_USER ,
-  password: process.env.MYSQL_PASSWORD ,
-  database: process.env.MYSQL_DATABASE ,
+// Use a connection pool instead of a single connection
+const db = mysql.createPool({
+  host: process.env.MYSQL_HOST,
+  user: process.env.MYSQL_USER,
+  password: process.env.MYSQL_PASSWORD,
+  database: process.env.MYSQL_DATABASE,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  ssl: {
+    rejectUnauthorized: true // Render databases often require SSL
+  }
 });
 
-// Connect
-db.connect((err) => {
+// Test connection
+db.getConnection((err, connection) => {
   if (err) {
-    console.error("❌ MySQL connection failed:", err);
+    console.error("❌ MySQL connection failed:", err.code, err.message);
   } else {
     console.log("✅ MySQL Connected");
     console.log("Database:", process.env.MYSQL_DATABASE || "invoice_app");
-  }
-});
-
-// Handle connection errors
-db.on('error', (err) => {
-  console.error('Database error:', err);
-  if (err.code === 'PROTOCOL_CONNECTION_LOST') {
-    console.error('Database connection was closed.');
-  }
-  if (err.code === 'ER_CON_COUNT_ERROR') {
-    console.error('Database has too many connections.');
-  }
-  if (err.code === 'ECONNREFUSED') {
-    console.error('Database connection was refused.');
+    connection.release();
   }
 });
 
