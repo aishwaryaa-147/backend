@@ -42,6 +42,7 @@ router.post("/register", async (req, res) => {
 });
 
 /* LOGIN */
+/* LOGIN */
 router.post("/login", (req, res) => {
   const { email, password } = req.body;
 
@@ -68,10 +69,14 @@ router.post("/login", (req, res) => {
         return res.status(401).json({ message: "Invalid credentials" });
       }
 
+      // Optional: issue JWT
+      // const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: "1h" });
+
       res.json({
         id: user.id,
         name: user.name,
-        email: user.email
+        email: user.email,
+        // token
       });
     } catch (error) {
       console.error("Password comparison error:", error);
@@ -79,5 +84,6 @@ router.post("/login", (req, res) => {
     }
   });
 });
+
 
 module.exports = router;
